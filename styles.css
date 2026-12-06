@@ -272,6 +272,50 @@ em { font-style: italic; color: var(--accent); }
 
 .mbar { display: none; }
 
+/* Language switch */
+.lang { display: inline-grid; place-items: center; min-width: 2.8rem; height: 2.8rem; padding: 0 .8rem; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 253, 249, .72); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-weight: 600; font-size: .9rem; transition: background .3s, color .3s; }
+.lang:hover { background: var(--ink); color: var(--bg); }
+.lang[lang="ar"] { font-family: "Noto Naskh Arabic", serif; font-size: 1.2rem; padding-bottom: .2rem; }
+.menu__lang { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Right-to-left (Arabic) */
+html[lang="ar"] {
+  --serif: "Noto Naskh Arabic", "Amiri", serif;
+  --sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+html[lang="ar"] body { font-size: 1.08rem; line-height: 1.9; }
+html[lang="ar"] *, html[lang="ar"] *::before, html[lang="ar"] *::after { letter-spacing: 0 !important; }
+html[lang="ar"] em { font-style: normal; }
+html[lang="ar"] .eyebrow { font-size: .92rem; }
+html[lang="ar"] .hero__title { font-weight: 500; font-size: clamp(2.6rem, 5.2vw, 5.2rem); line-height: 1.45; }
+html[lang="ar"] .h2 { font-weight: 500; font-size: clamp(2.1rem, 4vw, 3.7rem); line-height: 1.5; }
+html[lang="ar"] [data-split] .w { padding: .15em 0 .35em; margin: -.15em 0 -.35em; }
+html[lang="ar"] .logo__txt b { font-weight: 600; font-size: 1.3rem; line-height: 1.4; }
+html[lang="ar"] .logo__txt small { font-size: .78rem; }
+html[lang="ar"] .logo__mono { font-family: "Instrument Serif", Georgia, serif; }
+html[lang="ar"] .intro__mark text { font-family: "Instrument Serif", Georgia, serif; }
+html[lang="ar"] .about__name, html[lang="ar"] .strip__item h3, html[lang="ar"] .card h3, html[lang="ar"] .who__text h3, html[lang="ar"] .steps__list h3, html[lang="ar"] .footer__brand { font-weight: 600; line-height: 1.5; }
+html[lang="ar"] .about__card blockquote { font-style: normal; font-size: 1.15rem; line-height: 1.8; }
+html[lang="ar"] .faq .acc__btn { font-weight: 500; line-height: 1.6; }
+html[lang="ar"] .who__num, html[lang="ar"] .steps__num { font-family: "Instrument Serif", Georgia, serif; }
+html[lang="ar"] .menu nav a { font-weight: 500; line-height: 1.6; }
+html[lang="ar"] .menu.is-open nav a:nth-child(5) { font-style: normal; }
+[dir="rtl"] .skip { left: auto; right: 1rem; }
+[dir="rtl"] .logo { margin-right: 0; margin-left: auto; }
+[dir="rtl"] .hero__media { inset: 0 38% 0 0; }
+[dir="rtl"] .hero__img { clip-path: inset(0 100% 0 0); }
+html[dir="rtl"].is-loaded .hero__img { clip-path: inset(0 0 0 0); }
+[dir="rtl"] .hero__media::after { inset: 0 -2px 0 0; background: linear-gradient(270deg, var(--bg) 0%, rgba(246, 242, 236, .85) 18%, rgba(246, 242, 236, 0) 52%); }
+[dir="rtl"] .hero__card { right: auto; left: clamp(1.5rem, 5vw, 4rem); }
+[dir="rtl"] .acc__btn { text-align: right; }
+[dir="rtl"] .acc__panel p { padding-right: 0; padding-left: 3.5rem; }
+[dir="rtl"] .strip__item { border-left: 0; border-right: 1px solid var(--line); }
+[dir="rtl"] .strip__item:first-child { border-right: 0; }
+[dir="rtl"] .steps__list::after { transform-origin: right; }
+[dir="rtl"] .link--accent:hover .arrow { transform: translateX(-4px); }
+[dir="rtl"] .menu { clip-path: circle(0% at 3rem 2.5rem); }
+[dir="rtl"] .menu.is-open { clip-path: circle(150% at 3rem 2.5rem); }
+
 /* Responsive */
 @media (max-width: 1080px) {
   .nav, .header__cta { display: none; }
@@ -320,4 +364,24 @@ em { font-style: italic; color: var(--accent); }
   .intro { display: none; }
   [data-reveal], [data-split] .wi { opacity: 1; transform: none; }
   .hero__img { clip-path: none; }
+}
+
+@media (max-width: 1080px) {
+  [dir="rtl"] .strip__item:nth-child(3) { border-right: 0; }
+}
+@media (max-width: 860px) {
+  [dir="rtl"] .hero__media { inset: auto; }
+  [dir="rtl"] .hero__media::after { inset: 0; background: linear-gradient(180deg, rgba(246, 242, 236, 0) 55%, var(--bg)); }
+  [dir="rtl"] .hero__card { left: auto; right: var(--pad); }
+  [dir="rtl"] .acc__panel p { padding-left: 0; }
+  [dir="rtl"] .steps__list { padding-left: 0; padding-right: 4.5rem; }
+  [dir="rtl"] .steps__list::before, [dir="rtl"] .steps__list::after { left: auto; right: 1.6rem; }
+  [dir="rtl"] .steps__num { left: auto; right: -4.5rem; }
+  html[lang="ar"] .hero__title { font-size: clamp(2.3rem, 9vw, 3.2rem); }
+}
+@media (max-width: 520px) {
+  [dir="rtl"] .strip__item { border-right: 0 !important; }
+}
+@media (max-width: 640px) {
+  .header .lang { min-width: 2.5rem; height: 2.5rem; }
 }

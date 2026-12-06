@@ -8,6 +8,10 @@ const WHATSAPP = '212600000000';
   const finePointer = window.matchMedia('(pointer: fine)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const T = {
+    fr: { open: 'Ouvrir le menu', close: 'Fermer le menu', hello: 'Bonjour, je souhaite prendre rendez-vous.', name: 'Prénom', phone: 'Téléphone', service: 'Accompagnement', slot: 'Créneau souhaité', msg: 'Message' },
+    ar: { open: 'فتح القائمة', close: 'إغلاق القائمة', hello: 'السلام عليكم، أرغب في حجز موعد.', name: 'الاسم', phone: 'الهاتف', service: 'نوع المرافقة', slot: 'الوقت المفضل', msg: 'رسالة' },
+  }[root.lang === 'ar' ? 'ar' : 'fr'];
 
   /* Titles split into words */
   $$('[data-split]').forEach((el) => {
@@ -66,7 +70,7 @@ const WHATSAPP = '212600000000';
     if (!menu.classList.contains('is-open')) return;
     menu.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
-    burger.setAttribute('aria-label', 'Ouvrir le menu');
+    burger.setAttribute('aria-label', T.open);
     if (lenis) lenis.start();
     setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 800);
   }
@@ -75,7 +79,7 @@ const WHATSAPP = '212600000000';
     menu.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
     burger.setAttribute('aria-expanded', 'true');
-    burger.setAttribute('aria-label', 'Fermer le menu');
+    burger.setAttribute('aria-label', T.close);
     if (lenis) lenis.stop();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
@@ -146,13 +150,13 @@ const WHATSAPP = '212600000000';
       if (!name || !phone) { err.hidden = false; (name ? f('phone') : f('name')).focus(); return; }
       err.hidden = true;
       const lines = [
-        `Bonjour, je souhaite prendre rendez-vous.`,
-        `Prénom : ${name}`,
-        `Téléphone : ${phone}`,
-        `Accompagnement : ${f('service').value}`,
-        `Créneau souhaité : ${f('slot').value}`,
+        T.hello,
+        `${T.name} : ${name}`,
+        `${T.phone} : ${phone}`,
+        `${T.service} : ${f('service').value}`,
+        `${T.slot} : ${f('slot').value}`,
       ];
-      if (msg.value.trim()) lines.push(`Message : ${msg.value.trim()}`);
+      if (msg.value.trim()) lines.push(`${T.msg} : ${msg.value.trim()}`);
       window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
   }
